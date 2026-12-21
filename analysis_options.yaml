@@ -1,0 +1,26 @@
+include: package:flutter_lints/flutter.yaml
+
+# Curated strictness from very_good_analysis / Flutter-Skills lint-and-style-config.
+# Keep this file pinned: `flutter analyze --fatal-infos` is the release gate.
+analyzer:
+  language:
+    strict-casts: true
+    strict-raw-types: true
+  errors:
+    prefer_const_constructors: info
+    avoid_print: warning
+    always_declare_return_types: warning
+    avoid_dynamic_calls: warning
+    unawaited_futures: warning
+    discarded_futures: warning
+  exclude:
+    - build/**
+    - web/**
+
+linter:
+  rules:
+    - prefer_const_constructors
+    - prefer_const_literals_to_create_immutables
+    - prefer_final_locals
+    - avoid_unnecessary_containers
+    - no_logic_in_create_state

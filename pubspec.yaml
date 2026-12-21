@@ -1,0 +1,29 @@
+name: salary_calendar
+description: Modern Flutter rebuild of Salary Calendar.
+publish_to: "none"
+version: 3.9.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  material_ui: ^1.14.0
+  flutter_riverpod: ^3.5.0
+  shared_preferences: ^2.5.6
+  intl: ^0.20.3
+  excel: ^4.0.6
+  web: ^1.1.1
+  supabase: ^2.16.6
+  supabase_flutter: ^2.18.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

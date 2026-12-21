@@ -1,0 +1,425 @@
+{
+  "project_name": "salary_calendar",
+  "project_description": "Modern Flutter rebuild of Salary Calendar.",
+  "flutter_sdk": null,
+  "dart_sdk": "^3.14.0",
+  "dependencies": {
+    "state_management": [
+      "flutter_riverpod"
+    ],
+    "routing": [],
+    "di": [],
+    "networking": [],
+    "local_storage": [
+      "shared_preferences"
+    ],
+    "code_generation": [],
+    "testing": [
+      "flutter_test"
+    ],
+    "other": [
+      "material_ui",
+      "intl",
+      "excel",
+      "web",
+      "supabase",
+      "supabase_flutter"
+    ],
+    "dev_dependencies": [
+      "flutter_test",
+      "flutter_lints"
+    ]
+  },
+  "structure": {
+    "organization": "hybrid",
+    "top_level_dirs": [
+      "core",
+      "data",
+      "domain",
+      "features",
+      "shared",
+      "state"
+    ],
+    "feature_dirs": [
+      "auth",
+      "breakdown",
+      "calendar",
+      "overview",
+      "settings",
+      "year"
+    ],
+    "has_separate_packages": false,
+    "layer_pattern": {
+      "detected": "layered",
+      "layers": [
+        "data",
+        "domain",
+        "state"
+      ],
+      "per_feature": false
+    },
+    "monorepo_tool": null,
+    "sibling_packages": []
+  },
+  "patterns": {
+    "architecture": "layered",
+    "state_management": "riverpod",
+    "routing": null,
+    "di": "riverpod",
+    "api_client": null,
+    "error_handling": "try_catch",
+    "model_approach": "manual",
+    "i18n": null
+  },
+  "conventions": {
+    "naming": {
+      "files": "snake_case",
+      "classes": "PascalCase",
+      "bloc_events": null,
+      "bloc_states": "PascalCase_suffixed_State",
+      "state_style": null
+    },
+    "imports": {
+      "style": "relative",
+      "barrel_files": true
+    },
+    "samples": [
+      {
+        "type": "controller_example",
+        "file": "lib\\core\\state\\accent_controller.dart",
+        "snippet": "class AccentController extends Notifier<Color> {\n  late final SharedPreferences _prefs;\n\n  @override\n  Color build() {\n    _prefs = ref.watch(sharedPreferencesProvider);\n    final raw = _prefs.getString('salaryAccent');\n    if (raw == null) return brandSeed;\n    try {\n      final decoded = jsonDecode(raw);\n      if (decoded is List && decoded.isNotEmpty) {\n        final color = _parseHex(decoded.first as String);\n        if (color != null) return color;\n      }\n    } catch (_) {}\n    return brandSeed;\n  }\n\n  void set(Color color) {\n    final secondary = accentChoices\n        .where((choice) => choice.$1.toARGB32() == color.toARGB32())\n        .map((choice) => choice.$2)\n        .firstOrNull;\n    _prefs.setString(\n      'salaryAccent',\n      jsonEncode([\n        _hex(color),\n        _hex(secondary ?? color),\n      ]),\n    );\n    state = color;\n  }\n\n  void reset() {\n    _prefs.remove('salaryAccent');\n    state = brandSeed;\n  }\n\n  static Color? _parseHex(String value) {\n    final hex = value.replaceAll('#', '');"
+      },
+      {
+        "type": "repository_example",
+        "file": "lib\\data\\salary_repository.dart",
+        "snippet": "class SalarySnapshot {\n  const SalarySnapshot({\n    required this.data,\n    required this.base,\n    required this.dirty,\n    this.uid = SalaryRepository.localUid,\n  });\n\n  final SalaryState data;\n  final int base;\n  final bool dirty;\n  final String uid;\n\n  SalarySnapshot copyWith({\n    SalaryState? data,\n    int? base,\n    bool? dirty,\n    String? uid,\n  }) => SalarySnapshot(\n    data: data ?? this.data,\n    base: base ?? this.base,\n    dirty: dirty ?? this.dirty,\n    uid: uid ?? this.uid,\n  );\n}\n\nfinal salaryRepositoryProvider = Provider<SalaryRepository>((ref) {\n  return SalaryRepository(ref.watch(sharedPreferencesProvider));\n});\n\nclass SalaryRepository {\n  SalaryRepository(this._prefs);\n\n  static const key = 'salaryLocalV2';\n  static const localUid = 'local';\n\n  final SharedPreferences _prefs;\n\n  bool get keep => _prefs.getBool('salaryKeep') ?? false;"
+      }
+    ]
+  },
+  "testing": {
+    "has_unit_tests": false,
+    "has_widget_tests": true,
+    "has_integration_tests": false,
+    "mocking_library": null,
+    "test_structure": "flat"
+  },
+  "complexity": {
+    "total_dart_files": 58,
+    "total_features": 6,
+    "estimated_magnitude": "medium",
+    "recommended_skill_files": [
+      "core",
+      "auth",
+      "breakdown",
+      "calendar",
+      "overview",
+      "settings",
+      "year",
+      "data"
+    ]
+  },
+  "evidence": {
+    "project_name": "salary_calendar",
+    "features": [
+      {
+        "name": "auth",
+        "path": "lib\\features\\auth",
+        "layers_present": [],
+        "layers_absent": [
+          "data",
+          "domain",
+          "presentation"
+        ],
+        "file_count": 2,
+        "state_classes": [],
+        "entity_classes": [],
+        "widget_usage": {
+          "BlocBuilder": 0,
+          "BlocListener": 0,
+          "BlocConsumer": 0,
+          "BlocSelector": 0,
+          "BlocProvider": 0,
+          "Consumer": 0,
+          "ConsumerWidget": 0,
+          "ConsumerStatefulWidget": 2,
+          "HookConsumerWidget": 0
+        },
+        "wrapper_classes": [],
+        "di_files": []
+      },
+      {
+        "name": "breakdown",
+        "path": "lib\\features\\breakdown",
+        "layers_present": [],
+        "layers_absent": [
+          "data",
+          "domain",
+          "presentation"
+        ],
+        "file_count": 1,
+        "state_classes": [],
+        "entity_classes": [],
+        "widget_usage": {
+          "BlocBuilder": 0,
+          "BlocListener": 0,
+          "BlocConsumer": 0,
+          "BlocSelector": 0,
+          "BlocProvider": 0,
+          "Consumer": 0,
+          "ConsumerWidget": 0,
+          "ConsumerStatefulWidget": 1,
+          "HookConsumerWidget": 0
+        },
+        "wrapper_classes": [],
+        "di_files": []
+      },
+      {
+        "name": "calendar",
+        "path": "lib\\features\\calendar",
+        "layers_present": [],
+        "layers_absent": [
+          "data",
+          "domain",
+          "presentation"
+        ],
+        "file_count": 4,
+        "state_classes": [],
+        "entity_classes": [],
+        "widget_usage": {
+          "BlocBuilder": 0,
+          "BlocListener": 0,
+          "BlocConsumer": 0,
+          "BlocSelector": 0,
+          "BlocProvider": 0,
+          "Consumer": 0,
+          "ConsumerWidget": 0,
+          "ConsumerStatefulWidget": 2,
+          "HookConsumerWidget": 0
+        },
+        "wrapper_classes": [],
+        "di_files": []
+      },
+      {
+        "name": "overview",
+        "path": "lib\\features\\overview",
+        "layers_present": [],
+        "layers_absent": [
+          "data",
+          "domain",
+          "presentation"
+        ],
+        "file_count": 7,
+        "state_classes": [],
+        "entity_classes": [],
+        "widget_usage": {
+          "BlocBuilder": 0,
+          "BlocListener": 0,
+          "BlocConsumer": 0,
+          "BlocSelector": 0,
+          "BlocProvider": 0,
+          "Consumer": 0,
+          "ConsumerWidget": 2,
+          "ConsumerStatefulWidget": 3,
+          "HookConsumerWidget": 0
+        },
+        "wrapper_classes": [],
+        "di_files": []
+      },
+      {
+        "name": "settings",
+        "path": "lib\\features\\settings",
+        "layers_present": [],
+        "layers_absent": [
+          "data",
+          "domain",
+          "presentation"
+        ],
+        "file_count": 4,
+        "state_classes": [],
+        "entity_classes": [],
+        "widget_usage": {
+          "BlocBuilder": 0,
+          "BlocListener": 0,
+          "BlocConsumer": 0,
+          "BlocSelector": 0,
+          "BlocProvider": 0,
+          "Consumer": 0,
+          "ConsumerWidget": 0,
+          "ConsumerStatefulWidget": 2,
+          "HookConsumerWidget": 0
+        },
+        "wrapper_classes": [],
+        "di_files": []
+      },
+      {
+        "name": "year",
+        "path": "lib\\features\\year",
+        "layers_present": [],
+        "layers_absent": [
+          "data",
+          "domain",
+          "presentation"
+        ],
+        "file_count": 1,
+        "state_classes": [],
+        "entity_classes": [],
+        "widget_usage": {
+          "BlocBuilder": 0,
+          "BlocListener": 0,
+          "BlocConsumer": 0,
+          "BlocSelector": 0,
+          "BlocProvider": 0,
+          "Consumer": 0,
+          "ConsumerWidget": 1,
+          "ConsumerStatefulWidget": 0,
+          "HookConsumerWidget": 0
+        },
+        "wrapper_classes": [],
+        "di_files": []
+      }
+    ],
+    "di": {
+      "style": "riverpod",
+      "registration_files": [],
+      "per_feature": false
+    },
+    "global_widget_usage": {
+      "BlocBuilder": 0,
+      "BlocListener": 0,
+      "BlocConsumer": 0,
+      "BlocSelector": 0,
+      "BlocProvider": 0,
+      "Consumer": 0,
+      "ConsumerWidget": 3,
+      "ConsumerStatefulWidget": 10,
+      "HookConsumerWidget": 0
+    },
+    "known_file_patterns": [],
+    "file_manifest": {
+      "all_file_paths": [
+        "lib\\app.dart",
+        "lib\\core\\app_info.dart",
+        "lib\\core\\i18n\\app_locale.dart",
+        "lib\\core\\state\\accent_controller.dart",
+        "lib\\core\\state\\preferences.dart",
+        "lib\\core\\state\\theme_controller.dart",
+        "lib\\core\\theme\\app_theme.dart",
+        "lib\\core\\utils\\format.dart",
+        "lib\\data\\auth_storage.dart",
+        "lib\\data\\auth_storage_stub.dart",
+        "lib\\data\\auth_storage_web.dart",
+        "lib\\data\\cloud_service.dart",
+        "lib\\data\\connectivity.dart",
+        "lib\\data\\connectivity_stub.dart",
+        "lib\\data\\connectivity_web.dart",
+        "lib\\data\\local_copy_storage.dart",
+        "lib\\data\\local_copy_storage_stub.dart",
+        "lib\\data\\local_copy_storage_web.dart",
+        "lib\\data\\salary_repository.dart",
+        "lib\\domain\\day_entry.dart",
+        "lib\\domain\\pay_period.dart",
+        "lib\\domain\\payroll.dart",
+        "lib\\domain\\salary_state.dart",
+        "lib\\features\\auth\\auth_screen.dart",
+        "lib\\features\\auth\\new_password_screen.dart",
+        "lib\\features\\breakdown\\breakdown_screen.dart",
+        "lib\\features\\calendar\\calendar_screen.dart",
+        "lib\\features\\calendar\\day_visuals.dart",
+        "lib\\features\\calendar\\widgets\\day_cell.dart",
+        "lib\\features\\calendar\\widgets\\day_editor.dart",
+        "lib\\features\\overview\\overview_screen.dart",
+        "lib\\features\\overview\\widgets\\animated_amount.dart",
+        "lib\\features\\overview\\widgets\\history_chart.dart",
+        "lib\\features\\overview\\widgets\\kpi_cards.dart",
+        "lib\\features\\overview\\widgets\\leave_bonus_card.dart",
+        "lib\\features\\overview\\widgets\\pay_mix_donut.dart",
+        "lib\\features\\overview\\widgets\\quick_add_card.dart",
+        "lib\\features\\settings\\export_service_stub.dart",
+        "lib\\features\\settings\\export_service_types.dart",
+        "lib\\features\\settings\\export_service_web.dart",
+        "lib\\features\\settings\\settings_screen.dart",
+        "lib\\features\\year\\year_screen.dart",
+        "lib\\main.dart",
+        "lib\\shared\\app_shell.dart",
+        "lib\\shared\\auto_lock.dart",
+        "lib\\shared\\language_selector.dart",
+        "lib\\shared\\logout.dart",
+        "lib\\shared\\password_strength.dart",
+        "lib\\shared\\period_header.dart",
+        "lib\\shared\\period_swipe.dart",
+        "lib\\shared\\sync_feedback.dart",
+        "lib\\state\\auth_controller.dart",
+        "lib\\state\\navigation_controller.dart",
+        "lib\\state\\overview_providers.dart",
+        "lib\\state\\period_controller.dart",
+        "lib\\state\\salary_controller.dart",
+        "lib\\state\\sync_feedback.dart",
+        "lib\\state\\year_controller.dart"
+      ],
+      "all_class_names": [
+        "AccentController",
+        "Adjustment",
+        "AnimatedAmount",
+        "AppShell",
+        "AppTheme",
+        "AuthController",
+        "AuthFailure",
+        "AuthInfo",
+        "AuthScreen",
+        "AutoLock",
+        "BonusField",
+        "BreakdownScreen",
+        "CachedUser",
+        "CalculationLine",
+        "CalendarScreen",
+        "CloudConflict",
+        "CloudRow",
+        "CloudService",
+        "ConflictController",
+        "DayCell",
+        "DayEditor",
+        "DayEntry",
+        "EntryPart",
+        "ExportResult",
+        "ExportService",
+        "HistoryChart",
+        "KpiCards",
+        "LanguageChoiceController",
+        "LanguageSelector",
+        "LeaveBonusCard",
+        "NavigationController",
+        "NewPasswordScreen",
+        "NoticeController",
+        "OverviewScreen",
+        "PasswordStrengthBar",
+        "PayMixDonut",
+        "PayMixLegend",
+        "PayPeriod",
+        "PendingScreen",
+        "PeriodCalculation",
+        "PeriodController",
+        "PeriodHeader",
+        "PeriodSwipe",
+        "QuickAddCard",
+        "RecoveryController",
+        "SalaryAuthStorage",
+        "SalaryCalendarApp",
+        "SalaryController",
+        "SalaryRepository",
+        "SalarySnapshot",
+        "SalaryState",
+        "SaveResult",
+        "SettingsScreen",
+        "Strings",
+        "SyncFeedback",
+        "SyncNotice",
+        "ThemeModeController",
+        "Tier",
+        "YearController",
+        "YearScreen"
+      ]
+    }
+  },
+  "generated_at": "2026-12-18T13:32:33.313645Z",
+  "tool_version": "0.4.0"
+}

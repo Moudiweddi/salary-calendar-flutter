@@ -1,0 +1,54 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "references": {
+    "flutter-skill-gen": {
+      "repository": "donaldamadi/flutter-skill-gen",
+      "description": "Generate SKILL.md/context files for existing Flutter projects"
+    },
+    "zero-inspector-kit": {
+      "repository": "zero-labsco/zero_inspector_kit",
+      "description": "In-app Flutter debug inspector package (network/logs/db/FPS/memory)"
+    },
+    "claude-code-best-practice": {
+      "repository": "shanraisshan/claude-code-best-practice",
+      "description": "Claude/agent coding best practices and workflows"
+    },
+    "everything-claude-code": {
+      "repository": "affaan-m/everything-claude-code",
+      "description": "Agent harness skills/rules/workflows (ECC)"
+    },
+    "karpathy-skills": {
+      "repository": "forrestchang/andrej-karpathy-skills",
+      "description": "Karpathy-inspired LLM coding guidelines"
+    },
+    "flutter-ai-rules": {
+      "repository": "evanca/flutter-ai-rules",
+      "description": "Flutter/Dart AI skills and rules"
+    },
+    "flutter-skills": {
+      "repository": "zakariaf/Flutter-Skills",
+      "description": "Flutter engineering skill playbooks (architecture, Riverpod, testing, etc.)"
+    },
+    "flutter-samples": {
+      "repository": "flutter/samples",
+      "description": "Official Flutter sample apps and patterns"
+    },
+    "flutter-architecture-samples": {
+      "repository": "brianegan/flutter_architecture_samples",
+      "description": "Flutter architecture pattern comparisons"
+    },
+    "very-good-templates": {
+      "repository": "VeryGoodOpenSource/very_good_templates",
+      "description": "Very Good Flutter starter templates (very_good_core etc.)"
+    },
+    "bloc": {
+      "repository": "felangel/bloc",
+      "description": "BLoC library docs/examples (use if using Bloc)"
+    },
+    "riverpod": {
+      "repository": "rrousselGit/riverpod",
+      "description": "Riverpod docs/examples (use if using Riverpod)"
+    }
+	}
+  }
+}
