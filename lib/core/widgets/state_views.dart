@@ -43,12 +43,11 @@ class AppEmptyState extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text(
                     message,
-                    style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
                   ),
-                  if (action != null) ...[
-                    const SizedBox(height: 14),
-                    action!,
-                  ],
+                  if (action != null) ...[const SizedBox(height: 14), action!],
                 ],
               ),
             ),

@@ -177,8 +177,9 @@ class _NewPasswordScreenState extends ConsumerState<NewPasswordScreen> {
                             textInputAction: TextInputAction.next,
                             decoration: InputDecoration(
                               labelText: strings.t('New password'),
-                              prefixIcon:
-                                  const Icon(Icons.lock_outline_rounded),
+                              prefixIcon: const Icon(
+                                Icons.lock_outline_rounded,
+                              ),
                               suffixIcon: IconButton(
                                 tooltip: strings.t(_obscure ? 'Show' : 'Hide'),
                                 icon: Icon(
@@ -202,8 +203,9 @@ class _NewPasswordScreenState extends ConsumerState<NewPasswordScreen> {
                             onSubmitted: (_) => _submit(),
                             decoration: InputDecoration(
                               labelText: strings.t('Confirm new password'),
-                              prefixIcon:
-                                  const Icon(Icons.lock_outline_rounded),
+                              prefixIcon: const Icon(
+                                Icons.lock_outline_rounded,
+                              ),
                             ),
                           ),
                           if (_message != null) ...[
@@ -212,8 +214,9 @@ class _NewPasswordScreenState extends ConsumerState<NewPasswordScreen> {
                               padding: const EdgeInsets.all(12),
                               decoration: BoxDecoration(
                                 color: _ok
-                                    ? scheme.primaryContainer
-                                        .withValues(alpha: 0.75)
+                                    ? scheme.primaryContainer.withValues(
+                                        alpha: 0.75,
+                                      )
                                     : scheme.errorContainer,
                                 borderRadius: BorderRadius.circular(14),
                                 border: Border.all(
@@ -237,13 +240,13 @@ class _NewPasswordScreenState extends ConsumerState<NewPasswordScreen> {
                                   Expanded(
                                     child: Text(
                                       _message!,
-                                      style:
-                                          theme.textTheme.bodySmall?.copyWith(
-                                        color: _ok
-                                            ? scheme.onPrimaryContainer
-                                            : scheme.onErrorContainer,
-                                        height: 1.35,
-                                      ),
+                                      style: theme.textTheme.bodySmall
+                                          ?.copyWith(
+                                            color: _ok
+                                                ? scheme.onPrimaryContainer
+                                                : scheme.onErrorContainer,
+                                            height: 1.35,
+                                          ),
                                     ),
                                   ),
                                 ],

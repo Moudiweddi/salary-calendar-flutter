@@ -34,11 +34,31 @@ class AppTypography {
         color: scheme.onSurface,
       ),
       bodyLarge: TextStyle(fontSize: 16, height: 1.45, color: scheme.onSurface),
-      bodyMedium: TextStyle(fontSize: 14, height: 1.45, color: scheme.onSurface),
-      bodySmall: TextStyle(fontSize: 12, height: 1.4, color: scheme.onSurfaceVariant),
-      labelLarge: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: scheme.onSurface),
-      labelMedium: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: scheme.onSurfaceVariant),
-      labelSmall: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: scheme.onSurfaceVariant),
+      bodyMedium: TextStyle(
+        fontSize: 14,
+        height: 1.45,
+        color: scheme.onSurface,
+      ),
+      bodySmall: TextStyle(
+        fontSize: 12,
+        height: 1.4,
+        color: scheme.onSurfaceVariant,
+      ),
+      labelLarge: TextStyle(
+        fontSize: 13,
+        fontWeight: FontWeight.w700,
+        color: scheme.onSurface,
+      ),
+      labelMedium: TextStyle(
+        fontSize: 12,
+        fontWeight: FontWeight.w600,
+        color: scheme.onSurfaceVariant,
+      ),
+      labelSmall: TextStyle(
+        fontSize: 11,
+        fontWeight: FontWeight.w600,
+        color: scheme.onSurfaceVariant,
+      ),
     );
   }
 }

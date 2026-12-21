@@ -218,7 +218,10 @@ class _BreakdownScreenState extends ConsumerState<BreakdownScreen> {
                 ),
                 const SizedBox(height: 8),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 8,
+                  ),
                   decoration: BoxDecoration(
                     color: scheme.surface.withValues(alpha: 0.45),
                     borderRadius: BorderRadius.circular(12),

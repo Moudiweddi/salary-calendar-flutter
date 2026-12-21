@@ -170,7 +170,11 @@ class _MessagePane extends StatelessWidget {
                           color: scheme.primaryContainer,
                           borderRadius: BorderRadius.circular(18),
                         ),
-                        child: Icon(icon, size: 34, color: scheme.onPrimaryContainer),
+                        child: Icon(
+                          icon,
+                          size: 34,
+                          color: scheme.onPrimaryContainer,
+                        ),
                       ),
                       const SizedBox(height: 18),
                       Text(

@@ -165,9 +165,7 @@ class _HeroCard extends StatelessWidget {
           ],
           stops: const [0.0, 0.52, 1.0],
         ),
-        border: Border.all(
-          color: scheme.primary.withValues(alpha: 0.16),
-        ),
+        border: Border.all(color: scheme.primary.withValues(alpha: 0.16)),
         boxShadow: [
           BoxShadow(
             color: scheme.primary.withValues(alpha: 0.12),

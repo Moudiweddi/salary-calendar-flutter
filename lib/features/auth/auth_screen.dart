@@ -317,14 +317,15 @@ class _BrandHeader extends StatelessWidget {
 
     final title = Text(
       strings.t('Salary'),
-      style: (compact
-              ? theme.textTheme.headlineMedium
-              : theme.textTheme.displaySmall)
-          ?.copyWith(
-        fontWeight: FontWeight.w800,
-        letterSpacing: -0.8,
-        color: scheme.onSurface,
-      ),
+      style:
+          (compact
+                  ? theme.textTheme.headlineMedium
+                  : theme.textTheme.displaySmall)
+              ?.copyWith(
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.8,
+                color: scheme.onSurface,
+              ),
     );
 
     final tagline = Text(
@@ -422,10 +423,8 @@ class _FeatureLine extends StatelessWidget {
             padding: const EdgeInsets.only(top: 6),
             child: Text(
               text,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: scheme.onSurfaceVariant,
-                    height: 1.4,
-                  ),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: scheme.onSurfaceVariant, height: 1.4),
             ),
           ),
         ),
@@ -578,8 +577,9 @@ class _AuthCard extends StatelessWidget {
                     controller: email,
                     keyboardType: TextInputType.emailAddress,
                     autofillHints: const [AutofillHints.email],
-                    textInputAction:
-                        isRecover ? TextInputAction.done : TextInputAction.next,
+                    textInputAction: isRecover
+                        ? TextInputAction.done
+                        : TextInputAction.next,
                     onSubmitted: isRecover ? (_) => onSubmit() : null,
                     decoration: InputDecoration(
                       labelText: strings.t('Email address'),
@@ -663,8 +663,8 @@ class _AuthCard extends StatelessWidget {
                                         ),
                                         style: theme.textTheme.bodyMedium
                                             ?.copyWith(
-                                          fontWeight: FontWeight.w600,
-                                        ),
+                                              fontWeight: FontWeight.w600,
+                                            ),
                                       ),
                                     ),
                                   ),
@@ -747,8 +747,7 @@ class _AuthCard extends StatelessWidget {
                             isSignup ? AuthMode.login : AuthMode.signup,
                           ),
                           style: TextButton.styleFrom(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 8),
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
                             minimumSize: const Size(0, 40),
                           ),
                           child: Text(
@@ -796,9 +795,7 @@ class _ModeSwitch extends StatelessWidget {
       decoration: BoxDecoration(
         color: scheme.surfaceContainerHighest.withValues(alpha: 0.55),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: scheme.outlineVariant.withValues(alpha: 0.3),
-        ),
+        border: Border.all(color: scheme.outlineVariant.withValues(alpha: 0.3)),
       ),
       child: Row(
         children: [
@@ -863,10 +860,9 @@ class _ModeChip extends StatelessWidget {
               label,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color:
-                        selected ? scheme.onSurface : scheme.onSurfaceVariant,
-                  ),
+                fontWeight: FontWeight.w700,
+                color: selected ? scheme.onSurface : scheme.onSurfaceVariant,
+              ),
             ),
           ),
         ),

@@ -26,13 +26,15 @@ class StatusBadge extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final semantic = context.semantic;
-    final c = color ?? switch (tone) {
-      StatusTone.success => semantic.success,
-      StatusTone.warning => semantic.warning,
-      StatusTone.danger => semantic.danger,
-      StatusTone.info => semantic.info,
-      StatusTone.neutral => scheme.primary,
-    };
+    final c =
+        color ??
+        switch (tone) {
+          StatusTone.success => semantic.success,
+          StatusTone.warning => semantic.warning,
+          StatusTone.danger => semantic.danger,
+          StatusTone.info => semantic.info,
+          StatusTone.neutral => scheme.primary,
+        };
 
     // Text uses onSurface for contrast; the tone color carries the meaning via
     // the icon, tint and border.
